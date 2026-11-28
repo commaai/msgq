@@ -127,10 +127,6 @@ void VisionIpcServer::listener(){
     for (int i = 0; i < num_fds; i++){
       fds[i] = buffers[type][i]->fd;
       bufs[i] = *buffers[type][i];
-
-      // Remove some private ion metadata
-      bufs[i].handle = 0;
-
       bufs[i].server_id = server_id;
     }
 
