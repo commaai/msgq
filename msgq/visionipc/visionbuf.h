@@ -34,13 +34,18 @@ class VisionBuf {
   size_t idx = 0;
   VisionStreamType type;
 
-  // ion
-  int handle = 0;
-
   void allocate(size_t len);
   void import();
   void init_yuv(size_t width, size_t height, size_t stride, size_t uv_offset);
   int sync(int dir);
+
+  // bracket every CPU access to a buffer that hardware also accesses, as DMA-BUF requires. write is true when the CPU
+  // only writes it (its old contents aren't read), false when it only reads it. 0 on success
+  int begin_cpu_access(bool write);
+  int end_cpu_access(bool write);
+  // begin_cpu_access(false) for a read of only [start, start + length) of the buffer, which may make it cheaper.
+  // the read ends with end_cpu_access(false). 0 on success
+  int begin_cpu_read(size_t start, size_t length);
   int free();
 
   void set_frame_id(uint64_t id);

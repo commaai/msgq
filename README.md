@@ -107,6 +107,13 @@ msgq.MultiplePublishersError                     # Publisher conflict; subclass 
 
 Issues and pull requests are welcome on [GitHub](https://github.com/commaai/msgq). Run `./test.sh` to build, lint, and test the package.
 
+On comma devices (AGNOS), VisionIPC buffers are DMA-BUF heap buffers, and shared
+memory everywhere else. Bracket every CPU access to a buffer that hardware also
+uses with `begin_cpu_access(write)` and `end_cpu_access(write)`, or
+`begin_cpu_read(start, length)` for a read of part of it; device completion
+must be handled by the caller. The frame id after the buffer (`set_frame_id`)
+is the writer's own: it isn't synced, and the hardware never writes it.
+
 ## License
 
 MSGQ is available under the [MIT License](https://github.com/commaai/msgq/blob/master/LICENSE).

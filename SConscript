@@ -36,8 +36,8 @@ msgq_python = envNanobind.Program(f'msgq/_ipc{python_suffix}', ['msgq/ipc_py.cc'
 
 # Build Vision IPC
 vipc_files = ['visionipc.cc', 'visionipc_server.cc', 'visionipc_client.cc']
-if File('/dev/ion').exists():
-  vipc_files += ['visionbuf_ion.cc']
+if File('/AGNOS').exists():
+  vipc_files += ['visionbuf_dmabuf.cc']
 else:
   vipc_files += ['visionbuf.cc']
 vipc_sources = [f'{visionipc_dir.abspath}/{f}' for f in vipc_files]
@@ -59,5 +59,6 @@ if "-fsanitize=address" not in env["LINKFLAGS"]:
 
 if GetOption('extras'):
   env.Program('msgq/test_runner', ['msgq/msgq_tests.cc'], LIBS=[msgq]+common)
+  env.Program('msgq/visionipc/test_runner', ['msgq/visionipc/visionbuf_tests.cc'], LIBS=[visionipc]+common)
 
 Export('visionipc', 'msgq', 'msgq_python')

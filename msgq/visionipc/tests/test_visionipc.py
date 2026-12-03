@@ -109,6 +109,20 @@ class TestVisionIpc(unittest.TestCase):
         self.assertEqual(client.timestamp_eof, 456)
         self.assertFalse(client.valid)
 
+  def test_cpu_access(self):
+    server, client, buffer_len = self.setup_vipc("camerad", 0)
+    server.send(0, b"a" * buffer_len, frame_id=1)
+    buf = client.recv()
+    assert buf is not None
+    buf.begin_cpu_read(0, 16)
+    self.assertEqual(bytes(buf.data[:16]), b"a" * 16)
+    buf.end_cpu_access()
+    buf.begin_cpu_access(write=True)
+    buf.data[0] = ord("b")
+    buf.end_cpu_access(write=True)
+    with self.assertRaises(OSError):
+      buf.begin_cpu_read(len(buf.data), 9)
+
   def test_send_wrong_size(self):
     server, _, _ = self.setup_vipc("camerad", 0)
     with self.assertRaises(AssertionError):
