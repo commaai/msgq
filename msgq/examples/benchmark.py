@@ -4,7 +4,7 @@
 # [tool.uv.sources]
 # msgq-ipc = { path = "../.." }
 # [tool.ty.rules]
-# unresolved-import = "ignore"
+# import-not-found = "ignore"
 # ///
 
 import os
