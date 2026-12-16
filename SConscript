@@ -38,7 +38,7 @@ msgq_python = envNanobind.Program(f'msgq/_ipc{python_suffix}', ['msgq/ipc_py.cc'
 vipc_files = ['visionipc.cc', 'visionipc_server.cc', 'visionipc_client.cc']
 if File('/dev/ion').exists():
   vipc_files += ['visionbuf_ion.cc']
-elif File('/dev/dma_heap/system').exists():
+elif File('/AGNOS').exists() and File('/dev/dma_heap/system').exists():
   vipc_files += ['visionbuf_dmabuf.cc']
 else:
   vipc_files += ['visionbuf.cc']

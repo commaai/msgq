@@ -105,9 +105,9 @@ int VisionBuf::free() {
     this->addr = nullptr;
   }
   if (this->fd >= 0) {
-    int cerr = close(this->fd);
+    int close_err = close(this->fd);
     this->fd = -1;
-    if (err == 0) err = cerr;
+    if (err == 0) err = close_err;
   }
   return err;
 }
