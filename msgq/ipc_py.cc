@@ -1,3 +1,6 @@
+// nanobind includes Python.h, which must precede standard headers.
+#include <nanobind/nanobind.h>
+
 #include <cerrno>
 #include <chrono>
 #include <cstdint>
@@ -8,7 +11,6 @@
 #include <string>
 #include <vector>
 
-#include <nanobind/nanobind.h>
 #include <nanobind/stl/optional.h>
 #include <nanobind/stl/string.h>
 #include <nanobind/stl/vector.h>

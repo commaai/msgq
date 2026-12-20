@@ -1,9 +1,11 @@
+// nanobind includes Python.h, which must precede standard headers.
+#include <nanobind/nanobind.h>
+
 #include <cstdint>
 #include <cstring>
 #include <optional>
 #include <string>
 
-#include <nanobind/nanobind.h>
 #include <nanobind/ndarray.h>
 #include <nanobind/stl/optional.h>
 #include <nanobind/stl/set.h>
