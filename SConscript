@@ -1,3 +1,4 @@
+import os
 import sys
 import sysconfig
 from pathlib import Path
@@ -38,6 +39,9 @@ msgq_python = envNanobind.Program(f'msgq/_ipc{python_suffix}', ['msgq/ipc_py.cc'
 vipc_files = ['visionipc.cc', 'visionipc_server.cc', 'visionipc_client.cc']
 if File('/dev/ion').exists():
   vipc_files += ['visionbuf_ion.cc']
+elif os.access('/dev/dma_heap/system', os.R_OK | os.W_OK):
+  # TODO: test this in CI, the heap is root-only on the runners
+  vipc_files += ['visionbuf_dmabuf.cc']
 else:
   vipc_files += ['visionbuf.cc']
 vipc_sources = [f'{visionipc_dir.abspath}/{f}' for f in vipc_files]
