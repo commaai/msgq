@@ -1,3 +1,5 @@
+#include <Python.h>  // must come before standard headers
+
 #include <cerrno>
 #include <chrono>
 #include <cstdint>

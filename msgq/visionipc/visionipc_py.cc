@@ -1,3 +1,5 @@
+#include <Python.h>  // must come before standard headers
+
 #include <cstdint>
 #include <cstring>
 #include <optional>
