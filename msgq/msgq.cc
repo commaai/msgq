@@ -446,8 +446,10 @@ int msgq_poll(msgq_pollitem_t * items, size_t nitems, int timeout){
   int ms = (timeout == -1) ? 100 : timeout;
 
 #ifdef __APPLE__
-  // On macOS, signals can't interrupt nanosleep, so poll more frequently
-  int poll_ms = std::min(ms, 10);
+  // macOS readers have no signal wakeup. A 10 ms polling quantum adds a
+  // whole control cycle at every IPC hop; keep wakeup latency below 1 ms.
+  constexpr int poll_interval_ms = 1;
+  int poll_ms = std::min(ms, poll_interval_ms);
   int remaining_ms = ms;
 #else
   int poll_ms = ms;
@@ -478,7 +480,7 @@ int msgq_poll(msgq_pollitem_t * items, size_t nitems, int timeout){
       if (remaining_ms <= 0){
         break;
       }
-      poll_ms = std::min(remaining_ms, 10);
+      poll_ms = std::min(remaining_ms, poll_interval_ms);
       ts.tv_sec = poll_ms / 1000;
       ts.tv_nsec = (poll_ms % 1000) * 1000 * 1000;
     }
